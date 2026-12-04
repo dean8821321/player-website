@@ -14,6 +14,7 @@
     "media.slicedrive.com",
     "cdn.slicedrive.net",
     "cdn.slicedrive.cloud",
+    "qu.ax",
   ]);
 
   const params = new URLSearchParams(window.location.search);
