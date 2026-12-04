@@ -6,7 +6,15 @@
   const CONFIG_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
   const DEFAULT_SITE_TITLE = "My Video Player";
   const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{1,80}$/;
-  const ALLOWED_VIDEO_HOSTS = new Set(["cdn.videy.co", "cdn2.videy.co"]);
+  const ALLOWED_VIDEO_HOSTS = new Set([
+    "cdn.videy.co",
+    "cdn2.videy.co",
+    "cdn.slicedrive.com",
+    "cdn2.slicedrive.com",
+    "media.slicedrive.com",
+    "cdn.slicedrive.net",
+    "cdn.slicedrive.cloud",
+  ]);
 
   const params = new URLSearchParams(window.location.search);
   const rawVideoId = (params.get("mov") || "").trim().replace(/\.mp4$/i, "");
@@ -193,7 +201,7 @@
     }
 
     if (!isAllowedVideoUrl(video.url)) {
-      throw new Error("URL video tidak valid atau bukan CDN Videy.");
+      throw new Error("URL video tidak valid atau bukan CDN yang didukung.");
     }
 
     const pageName = getPageName(config, video);
